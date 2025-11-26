@@ -80,16 +80,19 @@ If `/swapfile` shows up again, your swap is working and persistent.
 
 ---
 
-## Building
+## Building locally on the Pi
 
-### On an x64 machine
-You should have a builder configured to support QEMU:
 
-`docker buildx create --name arm-builder --platform "linux/amd64,linux/arm/v7" --use`
+### Option 1: Direct `docker build`
 
-Then from the repository root, run `docker -f src/docker-compose.yml build`
+From the repository root:
 
-### Building natively on ARM
+```bash
+cd src
+docker build -f Dockerfile -t realsense-pyrealsense2-rpi-base:2.55.1 .
+```
+
+### Option 2: Using `docker compose` (for testing with hardware too)
 
 From the repository root:
 
